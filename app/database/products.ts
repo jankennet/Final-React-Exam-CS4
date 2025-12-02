@@ -1,5 +1,5 @@
 export interface Product {
-  id: string;
+  id: number;
   image: string;
   name: string;
   category: string;
@@ -12,126 +12,83 @@ export interface Product {
 
 export const initialProducts: Product[] = [
   {
-    id: '1201',
-    image: 'https://images.unsplash.com/photo-1517058869151-246549c4701f?q=80&w=1974&auto=format&fit=crop',
-    name: 'Nebula Flow Laptop Stand',
-    category: 'Office & Desk',
-    description: 'Ergonomic, adjustable aluminum laptop stand designed to improve posture and airflow for devices up to 17 inches.',
-    specification: 'Aircraft-grade aluminum, multi-angle adjustment, foldable design.',
+    id: 1,
+    image: 'https://cdn11.bigcommerce.com/s-iodt3qca/images/stencil/1280x1280/products/3743/40710/1000__34347.1731269715.jpg?c=2',
+    name: 'UX-10 Customize Set U',
+    category: 'Toys',
+    description: 'The Customize Set U (カスタマイズセットUユニーク, Kasutamaizu Setto Yunīku) is a Set released as part of the Beyblade X series. It was released in Japan on November 2nd, 2024 for 5700 yen',
+    specification: 'Knight Mail 3-85 Bound Spike, Ptera Swing, Tyranno Beat (Metal Coat: Red), Hells Hammer (Metal Coat: Blue), 1-60, 7-70, Ball, Metal Needle, Point, Rubber Accel, Rush',
     rating: 4.6,
-    price: 59.99,
-    quantity: 25
+    price: 1999,
+    quantity: 1
   },
   {
-    id: '1202',
-    image: 'https://images.unsplash.com/photo-1543360252-475c61ef765c?q=80&w=1935&auto=format&fit=crop',
-    name: 'Monarch Silk Tie Set',
-    category: 'Apparel',
-    description: 'Luxury three-piece set of silk ties, featuring classic patterns and a premium woven texture.',
-    specification: '100% Woven Silk, Standard width (3.15 in), Dry clean only.',
-    rating: 4.8,
-    price: 85.0,
+    id: 2,
+    image: 'https://malloftoys.com/cdn/shop/files/Group_1914.png?v=1758818248',
+    name: 'UX-15 SharkScale Deck Set',
+    category: 'Toys',
+    description: 'The SharkScale Deck Set (シャークスケイルデッキセット, ShākuSukeiru Dekki Setto) is a Set released as part of the Beyblade X series. It was released in Japan on August 9th, 2025 for 4200 yen',
+    specification: 'SharkScale 4-50 UnderFlat, Tyranno Roar 1-70 Level, HellsBrave Jaggy 3-60 GearFlat',
+    rating: 5.0,
+    price: 1499,
     quantity: 15
   },
   {
-    id: '1203',
-    image: 'https://images.unsplash.com/photo-1577051936306-0335e9821869?q=80&w=1974&auto=format&fit=crop',
-    name: 'Cast Iron Dutch Oven 6QT',
-    category: 'Home & Kitchen',
-    description: 'Heavy-duty enameled cast iron Dutch oven, perfect for slow cooking, braising, and baking.',
-    specification: '6 Quart capacity, Enameled Cast Iron, Self-basting lid.',
+    id: 3,
+    image: 'https://www.central.co.th/_next/image?url=https%3A%2F%2Fassets.central.co.th%2Ffile-assets%2FCDSPIM%2Fweb%2FImage%2FCDS2584%2FBEYBLADE-TOYBEYBLADEXEMPERORMIGHTDECKSETCX11MULTICOLOR-CDS25845723-1.webp&w=1080&q=75',
+    name: 'CX-11 EmperorMight Deck Set',
+    category: 'Toys',
+    description: 'The EmperorMight Deck Set (エンペラーマイトデッキセット, EnperāMaito Dekki Setto) is a Set released as part of the Beyblade X series. It was released in Japan on November 1st, 2025 for 5000 yen',
+    specification: 'Emperor Might Heavy Operate (Metal Coat: Black), Golem Rock M-85 High Needle (Metal Coat: Green), SharkGill 5-60 Free Ball',
     rating: 4.9,
-    price: 129.99,
+    price: 1499,
     quantity: 11
   },
   {
-    id: '1204',
-    image: 'https://images.unsplash.com/photo-1551632732-1cd77b5a7281?q=80&w=1974&auto=format&fit=crop',
-    name: 'Hydro-Lok Hydration Pack',
-    category: 'Outdoor & Sports',
-    description: 'Lightweight and durable hydration pack with a 2-liter bladder for cycling, hiking, or running.',
-    specification: '2.0 Liter bladder, Padded mesh back panel, Adjustable chest straps.',
+    id: 4,
+    image: 'https://www.toykingdom.com.ph/cdn/shop/files/39148421995678_BKT_4_800x.png?v=1763692215',
+    name: 'CX-09 Sol Eclipse Starter Set',
+    category: 'Toys',
+    description: 'SolEclipse D5-70TK (ソルエクリプスDデュアル5-70ファイブセブンティーTKトランスキック, SoruEkuripusu Duaru Faibu Sebuntī Toransu Kikku; SolEclipse Dual Five Seventy Trans Kick) is a Balance Type Beyblade released by Takara Tomy. It was released as a Starter in Japan on September 27th, 2025 for 2500',
+    specification: 'Sol Eclipse 5-70 Trans Kick with 8 mode change',
     rating: 4.7,
-    price: 45.99,
+    price: 1099,
     quantity: 35
   },
   {
-    id: '1205',
-    image: 'https://images.unsplash.com/photo-1549488344-9381e4b85777?q=80&w=1935&auto=format&fit=crop',
-    name: 'Precision Stylus Pen',
+    id: 1205,
+    image: 'https://minixpc.com/cdn/shop/files/Sf4ed7d06fda44b6ea2ccc2cd404e5c5aN_48af782e-a477-4229-9b0b-0ab2128a976a.webp?v=1741745459',
+    name: 'Attack Shark x3 Gaming Mouse',
     category: 'Electronics',
-    description: 'Active digital stylus with palm rejection and tilt sensitivity for drawing and note-taking.',
-    specification: 'Aluminum alloy body, 10-hour battery life, USB-C charging.',
+    description: '49g SUPERLIGHT, PixArt PAW3395 Gaming Sensor, BT/2.4G Wireless/Wired, 6 Adjustable DPI up to 26000, 200 hrs Battery',
+    specification: 'PixArt PAW3395 Sensor, BT/2.4G Wireless/Wired, DPI up to 26000, 200 hrs Battery',
     rating: 4.4,
-    price: 79.0,
+    price: 1800,
     quantity: 18
   },
   {
-    id: '1206',
-    image: 'https://images.unsplash.com/photo-1540306126685-618732e73f4e?q=80&w=1935&auto=format&fit=crop',
-    name: 'Essential Oil Diffuser & Humidifier',
-    category: 'Home Decor',
-    description: 'Ultrasonic aroma diffuser and cool mist humidifier with a 7-color LED system.',
-    specification: '400ml water capacity, Auto shut-off, Silent operation.',
+    id: 1206,
+    image: 'https://www.itech.ph/wp-content/uploads/2022/02/Redragon-P030-Flick-M-Mouse-Pad-450x577.jpg',
+    name: 'Redragon P030 Flick M Mouse Pad',
+    category: 'Accessories',
+    description: 'The Redragon FLICK Mousepad has a smooth waterproof surface that is made from super fine and high density materials. The surface is made from silk processed cloth which allows the mouse to move smoothly across the it. The bottom of the pad features a non slippery base made from natural processed rubber making sure the pad won’t move even during heavy use. Thanks to its design it is not only durable and long lasting but waterproof and easy to clean as well.',
+    specification: 'Materials: Cloth and Rubber, Colour: Black, Dimensions: 320 mm x 270 mm x 3 mm',
     rating: 4.5,
-    price: 29.99,
+    price: 250,
     quantity: 42
   },
   {
-    id: '1207',
-    image: 'https://images.unsplash.com/photo-1596463994344-c7885b5d153e?q=80&w=1974&auto=format&fit=crop',
-    name: 'Jade Roller & Gua Sha Set',
-    category: 'Beauty & Health',
+    id: 1207,
+    image: 'https://www.itel-life.com/fileadmin/assets/img/plp/RS4/600_600-nav.png',
+    name: 'Itel RS4 Gaming Phone',
+    category: 'Electronics',
     description: 'Natural jade facial massage set used to reduce puffiness and improve circulation.',
-    specification: '100% natural Jade stone, Dual-ended roller, Includes storage box.',
+    specification: '120Hz 6.56 inch Punch-hole HD+ Display, 45W PowerCharge, 128GB ROM+16(8+8)GB RAM, Helio G99 Ultimate Gaming Processor',
     rating: 4.9,
-    price: 19.99,
+    price: 6500,
     quantity: 28
   },
-  {
-    id: '1208',
-    image: 'https://images.unsplash.com/photo-1555524388-75101a91a97d?q=80&w=1974&auto=format&fit=crop',
-    name: 'Modular Storage Cube Set (4-Pack)',
-    category: 'Storage & Organization',
-    description: 'Collapsible storage cubes with reinforced handles for shelves, closets, or toy storage.',
-    specification: 'Non-woven fabric, 11x11x11 inches (each), Set of 4.',
-    rating: 4.3,
-    price: 22.5,
-    quantity: 60
-  },
-  {
-    id: '1209',
-    image: 'https://images.unsplash.com/photo-1628038755694-2b6d19488a0b?q=80&w=1974&auto=format&fit=crop',
-    name: 'Instant Film Camera Mini',
-    category: 'Electronics',
-    description: 'Compact instant camera that prints credit-card sized photos with automatic exposure control.',
-    specification: 'Fuji film compatible, Built-in flash, Selfie mirror.',
-    rating: 4.6,
-    price: 69.95,
-    quantity: 19
-  },
-  {
-    id: '1210',
-    image: 'https://images.unsplash.com/photo-1589187775988-c70f8083c683?q=80&w=1974&auto=format&fit=crop',
-    name: 'Yoga & Pilates Mat',
-    category: 'Fitness',
-    description: 'Thick, non-slip mat with excellent cushioning for yoga, Pilates, or workouts.',
-    specification: '6mm thickness, TPE material, 72x24 inches, Carrying strap included.',
-    rating: 4.8,
-    price: 35.0,
-    quantity: 50
-  },
-  {
-    id: '1211',
-    image: 'https://images.unsplash.com/photo-1616231922572-1ed499edc397?q=80&w=1974&auto=format&fit=crop',
-    name: 'Espresso Roast Whole Beans (1lb)',
-    category: 'Food & Drink',
-    description: 'One pound of dark roasted Arabica whole beans for bold espresso flavor.',
-    specification: '16 oz (454g), Whole Bean, Dark Roast Arabica.',
-    rating: 4.5,
-    price: 18.99,
-    quantity: 75
-  }
+
 ];
 
 export default initialProducts;

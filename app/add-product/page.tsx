@@ -1,19 +1,19 @@
-// add-product/page.tsx
 'use client';
 
-import { useState, ChangeEvent } from 'react';
+import { useState, ChangeEvent, DragEvent, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useGlobalCart } from '../globals/useGlobalCartContext';
 
-const ALL_CATEGORIES = ['Electronics', 'Furniture', 'Home & Kitchen', 'Apparel'];
+const ALL_CATEGORIES = ['Electronics', 'Toys', 'Accessories'];
 
 interface FormData {
     name: string;
     price: string;
     quantity: string;
     category: string;
-    image: string;
+    // image stores the URL, or a file placeholder string for local files
+    image: string; 
     description: string;
 }
 
@@ -22,32 +22,100 @@ interface Message {
     text: string;
 }
 
+const DEFAULT_IMAGE_URL = 'https://placehold.co/200x200/5283FF/ffffff?text=New+Product';
+const ERROR_IMAGE_URL = 'https://placehold.co/200x200/e5e7eb/6b7280?text=Image+Error';
+
 export default function AddProductPage() {
     const router = useRouter();
-    const { addProduct } = useGlobalCart();
+    const { addProduct, totalCartItems } = useGlobalCart();
+    
+    // imageFile is now strictly for local file handling (upload/drag-drop)
+    const [imageFile, setImageFile] = useState<File | null>(null); 
+    const [isDragging, setIsDragging] = useState(false); // New state for drag-drop styling
 
     const [formData, setFormData] = useState<FormData>({
         name: '',
         price: '',
         quantity: '',
         category: ALL_CATEGORIES[0],
-        image: 'https://placehold.co/200x200/5283FF/ffffff?text=New+Product',
+        image: DEFAULT_IMAGE_URL,
         description: '',
     });
 
     const [message, setMessage] = useState<Message | null>(null);
     const [imagePreview, setImagePreview] = useState<string>(formData.image);
 
+    // Helper function to process a File and set states
+    const processFile = useCallback((file: File) => {
+        if (!file.type.startsWith('image/')) {
+            setMessage({ type: 'error', text: 'Please select a valid image file.' });
+            setImageFile(null);
+            setImagePreview(DEFAULT_IMAGE_URL);
+            setFormData(prev => ({ ...prev, image: DEFAULT_IMAGE_URL }));
+            return;
+        }
+
+        setImageFile(file);
+        // Use FileReader to create a Data URL for immediate preview
+        const fileReader = new FileReader();
+        fileReader.onloadend = () => {
+            setImagePreview(fileReader.result as string);
+            // Store the filename as a placeholder in formData.image 
+            setFormData(prev => ({ ...prev, image: file.name })); 
+            setMessage(null);
+        };
+        fileReader.readAsDataURL(file);
+    }, []);
+
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
-    const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    // --- URL Input Handler ---
+    const handleUrlChange = (e: ChangeEvent<HTMLInputElement>) => {
         const url = e.target.value;
         setFormData(prev => ({ ...prev, image: url }));
         setImagePreview(url);
+        setImageFile(null); // Clear local file if URL is being used
     };
+
+    // --- Local File Upload Handler ---
+    const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files ? e.target.files[0] : null;
+
+        if (file) {
+            processFile(file);
+        } else {
+            // Reset to default if the file selection is cancelled
+            setImageFile(null);
+            setImagePreview(DEFAULT_IMAGE_URL);
+            setFormData(prev => ({ ...prev, image: DEFAULT_IMAGE_URL }));
+        }
+    };
+    
+    // --- Drag and Drop Handlers ---
+    const handleDragEnter = (e: DragEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        setIsDragging(true);
+    };
+
+    const handleDragLeave = (e: DragEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        setIsDragging(false);
+    };
+
+    const handleDrop = (e: DragEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        setIsDragging(false);
+
+        const file = e.dataTransfer.files ? e.dataTransfer.files[0] : null;
+
+        if (file) {
+            processFile(file);
+        }
+    };
+    // ---------------------------------
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -57,9 +125,13 @@ export default function AddProductPage() {
             return;
         }
 
+        const isLocalFile = imageFile !== null;
+        
         const newProduct = {
             ...formData,
-            id: Date.now().toString(),
+            // Use imagePreview (which could be the URL or Data URL)
+            image: imagePreview, 
+            id: Date.now(),
             price: Number(formData.price),
             quantity: Number(formData.quantity),
             isNew: true,
@@ -69,17 +141,19 @@ export default function AddProductPage() {
 
         setMessage({ type: 'success', text: `Product "${newProduct.name}" added to inventory!` });
 
+        // Reset all states
         setFormData({
             name: '',
             price: '',
             quantity: '',
             category: ALL_CATEGORIES[0],
-            image: 'https://placehold.co/200x200/5283FF/ffffff?text=New+Product',
+            image: DEFAULT_IMAGE_URL,
             description: '',
         });
 
-        setImagePreview('https://placehold.co/200x200/5283FF/ffffff?text=New+Product');
-
+        setImageFile(null);
+        setImagePreview(DEFAULT_IMAGE_URL);
+        
         setTimeout(() => {
             router.push('/');
         }, 1500);
@@ -87,45 +161,28 @@ export default function AddProductPage() {
 
     return (
         <div className="min-h-screen bg-gray-50 py-8">
-            {/* Navbar */}
-            <div className="w-full px-6 mb-8">
-                <div className="bg-white border-2 border-gray-200 rounded-2xl shadow-sm">
-                    <div className="container mx-auto px-8 py-5 flex items-center justify-between">
-                        <h1 className="text-4xl font-bold text-gray-900">Product Management App</h1>
-                        
-                        <div className="flex items-center gap-6">
-                            <Link href="/" className="text-gray-700 font-semibold hover:text-gray-900 transition-colors">
-                                Product Listings
-                            </Link>
-                            <Link href="/cart" className="text-gray-700 font-semibold hover:text-gray-900 transition-colors">
-                                Cart
-                            </Link>
-                            <Link href="/add-product" className="px-6 py-2 bg-gray-900 text-white font-semibold rounded-xl">
-                                Add Product
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            <div className="container mx-auto px-6 max-w-3xl">
-                {/* Header */}
-                <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 mb-6 shadow-sm">
-                    <h1 className="text-4xl font-bold text-gray-900 mb-2">Add New Product</h1>
+            <div className="container mx-auto px-6 max-w-5xl">
+                {/* Header and Info Notice */}
+                <div className="bg-white border-2 border-black rounded-2xl p-8 mb-6 shadow-sm">
+                    <h1 className="text-4xl font-bold text-black mb-2">Add New Product</h1>
                     <p className="text-gray-600">Expand your inventory with new items</p>
                 </div>
 
-                {/* Info Notice */}
-                <div className="mb-6 bg-blue-50 border-2 border-blue-200 rounded-2xl p-4">
-                    <p className="text-sm font-semibold text-blue-900">Temporary Storage</p>
-                    <p className="text-xs text-blue-700 mt-1">Product data is stored in memory and resets on page refresh.</p>
-                </div>
-
                 {/* Form Card */}
-                <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 shadow-sm">
+                <form onSubmit={handleSubmit} className="bg-white border-2 border-black text-black rounded-2xl p-8 shadow-sm">
                     <div className="space-y-6">
-                        {/* Image Preview Section */}
-                        <div className="border-2 border-dashed border-gray-300 rounded-2xl p-6 text-center">
+                        
+                        {/* --- Image Input Section --- */}
+                        <div 
+                            className={`border-2 rounded-2xl p-6 text-center transition-all ${
+                                isDragging ? 'border-blue-500 bg-blue-50 border-solid' : 'border-dashed border-gray-300'
+                            }`}
+                            onDragOver={(e) => e.preventDefault()}
+                            onDragEnter={handleDragEnter}
+                            onDragLeave={handleDragLeave}
+                            onDrop={handleDrop}
+                        >
                             <img
                                 src={imagePreview}
                                 alt="Product Preview"
@@ -133,23 +190,54 @@ export default function AddProductPage() {
                                 onError={(e) => {
                                     const target = e.target as HTMLImageElement;
                                     target.onerror = null;
-                                    target.src = "https://placehold.co/200x200/e5e7eb/6b7280?text=Image+Error";
+                                    target.src = ERROR_IMAGE_URL;
                                 }}
                             />
 
+                            <p className={`text-sm font-semibold mb-3 ${isDragging ? 'text-blue-600' : 'text-gray-700'}`}>
+                                {isDragging ? 'Drop your image file here!' : 'Drag & Drop an image, or use the options below:'}
+                            </p>
+                            
+                            {/* File Upload Input */}
+                            <label htmlFor="file-upload" className="block text-sm font-bold text-gray-700 mb-2">
+                                1. Upload Local File
+                            </label>
+                            <input
+                                id="file-upload"
+                                type="file"
+                                accept="image/*"
+                                onChange={handleFileChange}
+                                className="w-full text-sm text-gray-900
+                                           file:mr-4 file:py-2 file:px-4 mb-4
+                                           file:rounded-full file:border-0
+                                           file:text-sm file:font-semibold
+                                           file:bg-indigo-50 file:text-indigo-700
+                                           hover:file:bg-indigo-100"
+                            />
+
+                            {/* Divider */}
+                            <div className="flex items-center my-4">
+                                <div className="grow border-t border-gray-300"></div>
+                                <span className="shrink mx-4 text-gray-500 text-xs font-medium">OR</span>
+                                <div className="grow border-t border-gray-300"></div>
+                            </div>
+
+                            {/* URL Input */}
                             <label className="block text-sm font-bold text-gray-700 mb-2">
-                                Product Image URL
+                                2. Product Image URL
                             </label>
 
                             <input
                                 type="url"
                                 name="image"
                                 placeholder="https://example.com/image.jpg"
-                                value={formData.image.includes('New+Product') ? '' : formData.image}
-                                onChange={handleImageChange}
-                                className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 transition-colors"
+                                // Clear placeholder URL on focus/edit
+                                value={imageFile ? '' : (formData.image.includes('New+Product') ? '' : formData.image)}
+                                onChange={handleUrlChange}
+                                className="w-full px-4 py-3 border-2 border-black rounded-xl focus:outline-none"
                             />
                         </div>
+                        {/* --------------------------------- */}
 
                         {/* Product Name */}
                         <div>
@@ -163,7 +251,7 @@ export default function AddProductPage() {
                                 value={formData.name}
                                 onChange={handleChange}
                                 required
-                                className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 transition-colors"
+                                className="w-full px-4 py-3 border-2 border-black rounded-xl focus:outline-none"
                             />
                         </div>
 
@@ -184,7 +272,7 @@ export default function AddProductPage() {
                                         value={formData.price}
                                         onChange={handleChange}
                                         required
-                                        className="w-full pl-8 pr-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 transition-colors"
+                                        className="w-full pl-8 pr-4 py-3 border-2 border-black rounded-xl focus:outline-none"
                                     />
                                 </div>
                             </div>
@@ -202,7 +290,7 @@ export default function AddProductPage() {
                                         value={formData.quantity}
                                         onChange={handleChange}
                                         required
-                                        className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 transition-colors"
+                                        className="w-full px-4 py-3 border-2 border-black rounded-xl focus:outline-none"
                                     />
                                     <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium">units</span>
                                 </div>
@@ -230,7 +318,7 @@ export default function AddProductPage() {
 
                         {/* Description */}
                         <div>
-                            <label className="block text-sm font-bold text-gray-700 mb-2">
+                            <label className="block text-sm font-bold text-black mb-2">
                                 Description
                             </label>
                             <textarea
@@ -239,7 +327,7 @@ export default function AddProductPage() {
                                 placeholder="Add a detailed description of your product..."
                                 value={formData.description}
                                 onChange={handleChange}
-                                className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                                className="w-full px-4 py-3 border-2 border-black rounded-xl focus:outline-none resize-none"
                             ></textarea>
                         </div>
 
@@ -258,20 +346,20 @@ export default function AddProductPage() {
 
                         {/* Submit Button */}
                         <button
-                            onClick={handleSubmit}
-                            className="w-full py-4 bg-blue-600 text-white text-lg font-bold rounded-xl hover:bg-blue-700 transition-colors"
+                            type="submit"
+                            className="w-full py-4 bg-white text-black border-2 text-lg font-bold rounded-xl hover:scale-105"
                         >
                             Add Product to Inventory
                         </button>
 
                         {/* Back Link */}
                         <Link href="/">
-                            <button className="w-full text-blue-600 hover:text-blue-800 font-semibold transition-colors">
-                                ← Back to Product List
+                            <button type="button" className="w-full text-black hover:scale-105 font-semibold">
+                                Back to Product List
                             </button>
                         </Link>
                     </div>
-                </div>
+                </form>
             </div>
         </div>
     );

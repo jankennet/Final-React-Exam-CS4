@@ -1,12 +1,11 @@
 // components/ProductCard.tsx
-import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Product } from './ProductList';
+import { Product } from '../database/products';
 
 interface ProductCardProps {
 	product: Product;
 	cartQuantity: number;
-	onUpdateCart: (id: string, quantity: number) => void;
+	onUpdateCart: (id: number, quantity: number) => void;
 	onOpenDetails: (product: Product) => void;
 }
 
@@ -22,11 +21,11 @@ export default function ProductCard({
 	
 	useEffect(() => {
 		if (cartQuantity > 0) {
-			setStagedQuantity(cartQuantity);
-		} else {
-			setStagedQuantity(1);
-		}
-	}, [cartQuantity]);
+            setStagedQuantity(cartQuantity);
+        } else {
+            setStagedQuantity(1);
+        }
+    }, [cartQuantity]);
 
 	const subtotal = price * stagedQuantity;
 	const isLowStock = stockLevel < 5;
@@ -49,7 +48,7 @@ export default function ProductCard({
 	};
 
 	return (
-		<div className="border-2 border-gray-200 bg-white rounded-2xl p-6 hover:shadow-lg transition-shadow">
+		<div className="border-2 border-black bg-white rounded-2xl p-6 hover:shadow-lg transition-shadow">
 			{/* Image */}
 			<div 
 				className="cursor-pointer mb-4"
@@ -68,23 +67,24 @@ export default function ProductCard({
 			</div>
 
 			{/* Product Name */}
-			<h4 className="text-lg font-bold text-gray-900 mb-2 min-h-14 line-clamp-2">
+			<h4 className="text-lg font-bold text-gray-900 mb-2 min-h-14 line-clamp-2 text-center">
 				{name}
 			</h4>
 
 			{/* Price */}
-			<p className="text-2xl font-bold text-gray-900 mb-2">
+			<p className="text-2xl font-bold text-gray-900 mb-2 text-center">
 				${price.toFixed(2)}
 			</p>
 
 			{/* Stock Badge */}
 			{isLowStock && stockLevel > 0 && (
-				<p className="text-xs font-semibold text-orange-600 mb-3">
+				<p className="text-xs font-semibold text-center text-red-600 mb-3">
 					Only {stockLevel} left in stock
 				</p>
 			)}
+        
 			{stockLevel === 0 && (
-				<p className="text-xs font-semibold text-red-600 mb-3">
+				<p className="text-xs font-semibold text-center text-red-800 mb-3">
 					OUT OF STOCK
 				</p>
 			)}
@@ -92,8 +92,9 @@ export default function ProductCard({
 			{/* Quantity Controls */}
 			<div className="flex items-center justify-center gap-3 mb-4">
 				<button
+                    type="button"
 					onClick={cartQuantity > 0 ? handleRemoveFromCart : () => handleStagedQuantityChange(-1)}
-					className="w-10 h-10 border-2 border-gray-300 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors disabled:opacity-50"
+					className="w-10 h-10 border-2 border-black rounded-full font-bold text-lg hover:scale-105 text-black disabled:opacity-50"
 					disabled={cartQuantity === 0 && stagedQuantity <= 1}
 				>
 					{cartQuantity > 0 ? 'x' : '-'}
@@ -104,8 +105,9 @@ export default function ProductCard({
 				</span>
 
 				<button
+                    type="button"
 					onClick={() => handleStagedQuantityChange(1)}
-					className="w-10 h-10 border-2 border-gray-300 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+					className="w-10 h-10 border-2 border-black rounded-full font-bold text-lg hover:scale-105 text-black disabled:opacity-50 disabled:cursor-not-allowed"
 					disabled={stagedQuantity >= stockLevel || stockLevel === 0}
 				>
 					+
@@ -119,11 +121,12 @@ export default function ProductCard({
 
 			{/* Add/Update Button */}
 			<button
+                type="button"
 				onClick={handleAddToCartClick}
-				className={`w-full py-3 font-bold rounded-xl transition-colors ${
+				className={`w-full py-3 font-bold rounded-xl transition-colors text-black bg-white border-2 ${
 					cartQuantity === 0 
-						? "bg-green-500 text-white hover:bg-green-600" 
-						: "bg-blue-500 text-white hover:bg-blue-600"
+						? "hover:scale-105" 
+						: "hover:scale-105"
 				} disabled:bg-gray-300 disabled:cursor-not-allowed`}
 				disabled={stockLevel === 0 || stagedQuantity === cartQuantity}
 			>
@@ -132,12 +135,12 @@ export default function ProductCard({
 
 			{/* Status Messages */}
 			{stagedQuantity >= stockLevel && stockLevel > 0 && (
-				<p className="text-xs text-orange-600 mt-2 text-center font-semibold">
+				<p className="text-xs text-red-600 mt-2 text-center font-semibold">
 					Maximum stock reached
 				</p>
 			)}
 			{cartQuantity > 0 && stagedQuantity < cartQuantity && (
-				<p className="text-xs text-orange-600 mt-2 text-center font-semibold">
+				<p className="text-xs text-red-600 mt-2 text-center font-semibold">
 					Click Update to reduce quantity
 				</p>
 			)}

@@ -6,7 +6,7 @@ import { useGlobalCart } from '../globals/useGlobalCartContext';
 
 interface CartItemProps {
 	item: {
-		id: string;
+		id: number;
 		name: string;
 		price: number;
 		cartQuantity: number;
@@ -14,7 +14,7 @@ interface CartItemProps {
 		image: string;
 		stockLevel: number;
 	};
-	onUpdateCart: (id: string, quantity: number) => void;
+	onUpdateCart: (id: number, quantity: number) => void;
 }
 
 const CartItem = ({ item, onUpdateCart }: CartItemProps) => {
@@ -46,7 +46,7 @@ const CartItem = ({ item, onUpdateCart }: CartItemProps) => {
 				</div>
 
 				{/* Details */}
-				<div className="flex-grow">
+				<div className="grow">
 					<Link href={`/product/${id}`}>
 						<h3 className="text-xl font-bold text-gray-900 hover:text-blue-600 transition-colors cursor-pointer">
 							{name}
@@ -61,20 +61,20 @@ const CartItem = ({ item, onUpdateCart }: CartItemProps) => {
 				</div>
 
 				{/* Quantity Controls */}
-				<div className="flex items-center gap-3">
+				<div className="flex items-center gap-3 text-black">
 					<button 
 						onClick={() => handleQuantityChange(-1)} 
-						className="w-10 h-10 border-2 border-gray-300 rounded-full font-bold hover:bg-gray-100 transition-colors disabled:opacity-50"
+						className="w-10 h-10 border-2 border-black rounded-full font-bold hover:scale-105 disabled:opacity-50"
 						disabled={cartQuantity <= 0}
 					>
-						−
+						-
 					</button>
 					<span className="text-xl font-bold text-gray-900 w-12 text-center">
 						{cartQuantity}
 					</span>
 					<button 
 						onClick={() => handleQuantityChange(1)} 
-						className="w-10 h-10 border-2 border-gray-300 rounded-full font-bold hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+						className="w-10 h-10 border-2 border-black rounded-full font-bold hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
 						disabled={cartQuantity >= stockLevel}
 					>
 						+
@@ -86,7 +86,7 @@ const CartItem = ({ item, onUpdateCart }: CartItemProps) => {
 					<p className="text-2xl font-bold text-gray-900">${subtotal.toFixed(2)}</p>
 					<button 
 						onClick={() => onUpdateCart(id, 0)} 
-						className="text-sm text-gray-500 hover:text-red-600 mt-2 font-semibold transition-colors"
+						className="text-sm text-gray-500 hover:scale-105 mt-2 font-semibold transition-colors"
 					>
 						Remove
 					</button>
@@ -110,19 +110,19 @@ export default function CartPage() {
 	
 	if (totalCartItems === 0) {
 		return (
-			<div className="min-h-screen bg-gray-50 flex items-center justify-center p-8">
-				<div className="bg-white border-2 border-gray-200 rounded-2xl p-12 text-center max-w-2xl">
+			<div className="min-h-screen bg-white flex items-center justify-center p-8">
+				<div className="bg-white border-2 border-black rounded-2xl p-12 text-center max-w-2xl">
 					<div className="w-32 h-32 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
 						<svg className="w-16 h-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
 						</svg>
 					</div>
 					
-					<h1 className="text-4xl font-bold text-gray-900 mb-4">Your Cart is Empty</h1>
-					<p className="text-lg text-gray-600 mb-8">Looks like you haven't added anything to your cart yet.</p>
+					<h1 className="text-4xl font-bold text-black mb-4">Your Cart is Empty</h1>
+					<p className="text-lg text-black mb-8">Looks like you haven't added anything to your cart yet.</p>
 					
 					<Link href="/">
-						<button className="px-8 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors">
+						<button className="border-2 px-8 py-3 bg-white text-black font-bold rounded-xl hover:scale-105">
 							Start Shopping
 						</button>
 					</Link>
@@ -133,26 +133,6 @@ export default function CartPage() {
 
 	return (
 		<div className="min-h-screen bg-gray-50 py-8">
-			{/* Navbar */}
-			<div className="w-full px-6 mb-8">
-				<div className="bg-white border-2 border-gray-200 rounded-2xl shadow-sm">
-					<div className="container mx-auto px-8 py-5 flex items-center justify-between">
-						<h1 className="text-4xl font-bold text-gray-900">Product Management App</h1>
-						
-						<div className="flex items-center gap-6">
-							<Link href="/" className="text-gray-700 font-semibold hover:text-gray-900 transition-colors">
-								Product Listings
-							</Link>
-							<Link href="/cart" className="text-gray-900 font-bold">
-								Cart ({totalCartItems})
-							</Link>
-							<Link href="/add-product" className="px-6 py-2 bg-gray-900 text-white font-semibold rounded-xl hover:bg-gray-800 transition-colors">
-								Add Product
-							</Link>
-						</div>
-					</div>
-				</div>
-			</div>
 
 			<div className="container mx-auto px-6 max-w-7xl">
 				{/* Header */}
@@ -171,8 +151,8 @@ export default function CartPage() {
 						))}
 						
 						<Link href="/">
-							<button className="mt-4 text-blue-600 hover:text-blue-800 font-semibold">
-								← Continue Shopping
+							<button className="mt-4 text-black hover:scale-105 font-semibold">
+								Continue Shopping
 							</button>
 						</Link>
 					</div>
@@ -209,17 +189,10 @@ export default function CartPage() {
 							
 							<button 
 								onClick={handleCheckout}
-								className="w-full mt-8 py-4 bg-blue-600 text-white text-lg font-bold rounded-xl hover:bg-blue-700 transition-colors"
+								className="w-full mt-8 py-4 bg-white text-black text-lg font-bold rounded-xl hover:scale-105 border-2"
 							>
 								Proceed to Checkout
 							</button>
-							
-							<div className="mt-6 flex items-center justify-center gap-2 text-sm text-gray-500">
-								<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-									<path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-								</svg>
-								<span>Secure Checkout</span>
-							</div>
 						</div>
 					</div>
 				</div>

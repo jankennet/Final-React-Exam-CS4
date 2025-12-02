@@ -1,17 +1,7 @@
 // state/useGlobalCart.ts
 import { useState, useMemo } from "react";
 import initialProducts from "../../app/database/products";
-
-export interface Product {
-    id: number;
-    name: string;
-    price: number;
-    quantity: number;
-    category: string;
-    image: string;
-    description?: string;
-    isNew?: boolean;
-}
+import { Product } from "../../app/database/products";
 
 export interface CartMap {
     [productId: number]: number;
